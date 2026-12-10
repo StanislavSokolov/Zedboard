@@ -1,7 +1,7 @@
 --Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------
 --Tool Version: Vivado v.2019.1 (win64) Build 2552052 Fri May 24 14:49:42 MDT 2019
---Date        : Fri Oct 23 16:45:58 2026
+--Date        : Thu Dec 10 13:22:38 2026
 --Host        : STAS-W10 running 64-bit major release  (build 9200)
 --Command     : generate_target design_1_wrapper.bd
 --Design      : design_1_wrapper
@@ -60,6 +60,7 @@ architecture STRUCTURE of design_1_wrapper is
     pbce_0 : in STD_LOGIC;
     sbdataout_0 : out STD_LOGIC;
     datain_0 : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    er0in_0 : in STD_LOGIC;
     DDR_cas_n : inout STD_LOGIC;
     DDR_cke : inout STD_LOGIC;
     DDR_ck_n : inout STD_LOGIC;
@@ -81,8 +82,7 @@ architecture STRUCTURE of design_1_wrapper is
     FIXED_IO_ps_srstb : inout STD_LOGIC;
     FIXED_IO_ps_clk : inout STD_LOGIC;
     FIXED_IO_ps_porb : inout STD_LOGIC;
-    GPIO_0_tri_o : out STD_LOGIC_VECTOR ( 0 to 0 );
-    er0in_0 : in STD_LOGIC
+    GPIO_0_tri_o : out STD_LOGIC_VECTOR ( 0 to 0 )
   );
   end component design_1;
 begin

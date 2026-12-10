@@ -1243,16 +1243,10 @@
               "s00_w_node/M_SC"
             ]
           },
-          "S_SC_AW_1": {
+          "s00_b_node_M_SC": {
             "interface_ports": [
-              "S_SC_AW",
-              "s00_aw_node/S_SC"
-            ]
-          },
-          "s00_aw_node_M_SC": {
-            "interface_ports": [
-              "M_SC_AW",
-              "s00_aw_node/M_SC"
+              "M_SC_B",
+              "s00_b_node/M_SC"
             ]
           },
           "S_SC_B_1": {
@@ -1261,10 +1255,16 @@
               "s00_b_node/S_SC"
             ]
           },
-          "s00_b_node_M_SC": {
+          "s00_aw_node_M_SC": {
             "interface_ports": [
-              "M_SC_B",
-              "s00_b_node/M_SC"
+              "M_SC_AW",
+              "s00_aw_node/M_SC"
+            ]
+          },
+          "S_SC_AW_1": {
+            "interface_ports": [
+              "S_SC_AW",
+              "s00_aw_node/S_SC"
             ]
           }
         },
@@ -1495,40 +1495,22 @@
       }
     },
     "interface_nets": {
-      "m00_sc2axi_M_AXI": {
+      "s00_entry_pipeline_m_axi": {
         "interface_ports": [
-          "m00_sc2axi/M_AXI",
-          "m00_exit_pipeline/s_axi"
-        ]
-      },
-      "s00_nodes_M_SC_W": {
-        "interface_ports": [
-          "s00_nodes/M_SC_W",
-          "m00_sc2axi/S_SC_W"
-        ]
-      },
-      "S_SC_B_1": {
-        "interface_ports": [
-          "s00_nodes/S_SC_B",
-          "m00_sc2axi/M_SC_B"
-        ]
-      },
-      "m00_exit_pipeline_m_axi": {
-        "interface_ports": [
-          "M00_AXI",
-          "m00_exit_pipeline/m_axi"
-        ]
-      },
-      "s00_nodes_M_SC_AW": {
-        "interface_ports": [
-          "s00_nodes/M_SC_AW",
-          "m00_sc2axi/S_SC_AW"
+          "s00_entry_pipeline/m_axi",
+          "s00_axi2sc/S_AXI"
         ]
       },
       "S_SC_AW_1": {
         "interface_ports": [
           "s00_nodes/S_SC_AW",
           "s00_axi2sc/M_SC_AW"
+        ]
+      },
+      "S_SC_W_1": {
+        "interface_ports": [
+          "s00_nodes/S_SC_W",
+          "s00_axi2sc/M_SC_W"
         ]
       },
       "s00_nodes_M_SC_B": {
@@ -1543,16 +1525,34 @@
           "s00_entry_pipeline/s_axi"
         ]
       },
-      "s00_entry_pipeline_m_axi": {
+      "s00_nodes_M_SC_W": {
         "interface_ports": [
-          "s00_entry_pipeline/m_axi",
-          "s00_axi2sc/S_AXI"
+          "s00_nodes/M_SC_W",
+          "m00_sc2axi/S_SC_W"
         ]
       },
-      "S_SC_W_1": {
+      "m00_sc2axi_M_AXI": {
         "interface_ports": [
-          "s00_nodes/S_SC_W",
-          "s00_axi2sc/M_SC_W"
+          "m00_sc2axi/M_AXI",
+          "m00_exit_pipeline/s_axi"
+        ]
+      },
+      "S_SC_B_1": {
+        "interface_ports": [
+          "s00_nodes/S_SC_B",
+          "m00_sc2axi/M_SC_B"
+        ]
+      },
+      "s00_nodes_M_SC_AW": {
+        "interface_ports": [
+          "s00_nodes/M_SC_AW",
+          "m00_sc2axi/S_SC_AW"
+        ]
+      },
+      "m00_exit_pipeline_m_axi": {
+        "interface_ports": [
+          "M00_AXI",
+          "m00_exit_pipeline/m_axi"
         ]
       }
     },

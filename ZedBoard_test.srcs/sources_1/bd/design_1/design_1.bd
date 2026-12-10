@@ -21,7 +21,8 @@
         "m02_couplers": {},
         "m03_couplers": {},
         "m04_couplers": {},
-        "m05_couplers": {}
+        "m05_couplers": {},
+        "m06_couplers": {}
       },
       "rst_ps7_0_100M": "",
       "IP_AXI_LEDS_0": "",
@@ -38,10 +39,10 @@
         "IP_AXI_ManagerSerial_0": ""
       },
       "ParallelBusSlave": {
-        "ParallelBusSlave_ver_0": "",
         "IP_AXI_ManagerParall_0": "",
         "OneStageSynchronizer_3": "",
-        "OneStageSynchronizer_2": ""
+        "OneStageSynchronizer_2": "",
+        "ParallelBusSlave_ver_0": ""
       },
       "Invertor": {
         "TransistorKeys_1": "",
@@ -57,7 +58,8 @@
         "xlslice_7": "",
         "TransistorKeys_0": "",
         "xlslice_0": ""
-      }
+      },
+      "IP_AXI_GlobalManager_0": ""
     },
     "interface_ports": {
       "DDR": {
@@ -1029,7 +1031,7 @@
         "xci_name": "design_1_ps7_0_axi_periph_0",
         "parameters": {
           "NUM_MI": {
-            "value": "6"
+            "value": "7"
           }
         },
         "interface_ports": {
@@ -1058,6 +1060,10 @@
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
           },
           "M05_AXI": {
+            "mode": "Master",
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
+          },
+          "M06_AXI": {
             "mode": "Master",
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
           }
@@ -1187,6 +1193,22 @@
           "M05_ARESETN": {
             "type": "rst",
             "direction": "I"
+          },
+          "M06_ACLK": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_BUSIF": {
+                "value": "M06_AXI"
+              },
+              "ASSOCIATED_RESET": {
+                "value": "M06_ARESETN"
+              }
+            }
+          },
+          "M06_ARESETN": {
+            "type": "rst",
+            "direction": "I"
           }
         },
         "components": {
@@ -1195,7 +1217,7 @@
             "xci_name": "design_1_xbar_0",
             "parameters": {
               "NUM_MI": {
-                "value": "6"
+                "value": "7"
               },
               "NUM_SI": {
                 "value": "1"
@@ -1265,16 +1287,16 @@
               }
             },
             "interface_nets": {
-              "auto_pc_to_s00_couplers": {
-                "interface_ports": [
-                  "M_AXI",
-                  "auto_pc/M_AXI"
-                ]
-              },
               "s00_couplers_to_auto_pc": {
                 "interface_ports": [
                   "S_AXI",
                   "auto_pc/S_AXI"
+                ]
+              },
+              "auto_pc_to_s00_couplers": {
+                "interface_ports": [
+                  "M_AXI",
+                  "auto_pc/M_AXI"
                 ]
               }
             },
@@ -1616,9 +1638,69 @@
                 ]
               }
             }
+          },
+          "m06_couplers": {
+            "interface_ports": {
+              "M_AXI": {
+                "mode": "Master",
+                "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
+              },
+              "S_AXI": {
+                "mode": "Slave",
+                "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
+              }
+            },
+            "ports": {
+              "M_ACLK": {
+                "type": "clk",
+                "direction": "I",
+                "parameters": {
+                  "ASSOCIATED_BUSIF": {
+                    "value": "M_AXI"
+                  },
+                  "ASSOCIATED_RESET": {
+                    "value": "M_ARESETN"
+                  }
+                }
+              },
+              "M_ARESETN": {
+                "type": "rst",
+                "direction": "I"
+              },
+              "S_ACLK": {
+                "type": "clk",
+                "direction": "I",
+                "parameters": {
+                  "ASSOCIATED_BUSIF": {
+                    "value": "S_AXI"
+                  },
+                  "ASSOCIATED_RESET": {
+                    "value": "S_ARESETN"
+                  }
+                }
+              },
+              "S_ARESETN": {
+                "type": "rst",
+                "direction": "I"
+              }
+            },
+            "interface_nets": {
+              "m06_couplers_to_m06_couplers": {
+                "interface_ports": [
+                  "S_AXI",
+                  "M_AXI"
+                ]
+              }
+            }
           }
         },
         "interface_nets": {
+          "ps7_0_axi_periph_to_s00_couplers": {
+            "interface_ports": [
+              "S00_AXI",
+              "s00_couplers/S_AXI"
+            ]
+          },
           "m00_couplers_to_ps7_0_axi_periph": {
             "interface_ports": [
               "M00_AXI",
@@ -1667,16 +1749,16 @@
               "m03_couplers/M_AXI"
             ]
           },
-          "xbar_to_m03_couplers": {
-            "interface_ports": [
-              "xbar/M03_AXI",
-              "m03_couplers/S_AXI"
-            ]
-          },
           "m04_couplers_to_ps7_0_axi_periph": {
             "interface_ports": [
               "M04_AXI",
               "m04_couplers/M_AXI"
+            ]
+          },
+          "xbar_to_m03_couplers": {
+            "interface_ports": [
+              "xbar/M03_AXI",
+              "m03_couplers/S_AXI"
             ]
           },
           "xbar_to_m04_couplers": {
@@ -1697,10 +1779,16 @@
               "m05_couplers/S_AXI"
             ]
           },
-          "ps7_0_axi_periph_to_s00_couplers": {
+          "m06_couplers_to_ps7_0_axi_periph": {
             "interface_ports": [
-              "S00_AXI",
-              "s00_couplers/S_AXI"
+              "M06_AXI",
+              "m06_couplers/M_AXI"
+            ]
+          },
+          "xbar_to_m06_couplers": {
+            "interface_ports": [
+              "xbar/M06_AXI",
+              "m06_couplers/S_AXI"
             ]
           }
         },
@@ -1717,12 +1805,14 @@
               "m03_couplers/M_ACLK",
               "m04_couplers/M_ACLK",
               "m05_couplers/M_ACLK",
+              "m06_couplers/M_ACLK",
               "m00_couplers/S_ACLK",
               "m01_couplers/S_ACLK",
               "m02_couplers/S_ACLK",
               "m03_couplers/S_ACLK",
               "m04_couplers/S_ACLK",
-              "m05_couplers/S_ACLK"
+              "m05_couplers/S_ACLK",
+              "m06_couplers/S_ACLK"
             ]
           },
           "ps7_0_axi_periph_ARESETN_net": {
@@ -1737,12 +1827,14 @@
               "m03_couplers/M_ARESETN",
               "m04_couplers/M_ARESETN",
               "m05_couplers/M_ARESETN",
+              "m06_couplers/M_ARESETN",
               "m00_couplers/S_ARESETN",
               "m01_couplers/S_ARESETN",
               "m02_couplers/S_ARESETN",
               "m03_couplers/S_ARESETN",
               "m04_couplers/S_ARESETN",
-              "m05_couplers/S_ARESETN"
+              "m05_couplers/S_ARESETN",
+              "m06_couplers/S_ARESETN"
             ]
           }
         }
@@ -1899,6 +1991,16 @@
             "direction": "I",
             "left": "15",
             "right": "0"
+          },
+          "enableaddressdevice": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "enableaddressregister": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
           }
         },
         "components": {
@@ -2047,6 +2149,18 @@
               "tkin",
               "IP_AXI_ManagerSerial_0/tkin"
             ]
+          },
+          "enableaddressdevice_1": {
+            "ports": [
+              "enableaddressdevice",
+              "SerialBusSlave_ver_2_0/enableaddressdevice"
+            ]
+          },
+          "enableaddressregister_1": {
+            "ports": [
+              "enableaddressregister",
+              "SerialBusSlave_ver_2_0/enableaddressregister"
+            ]
           }
         }
       },
@@ -2083,13 +2197,19 @@
           },
           "pbce_0": {
             "direction": "I"
+          },
+          "enableaddressdevice": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "enableaddressregister": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
           }
         },
         "components": {
-          "ParallelBusSlave_ver_0": {
-            "vlnv": "setcorp:user:ParallelBusSlave_ver_2_0:1.0",
-            "xci_name": "design_1_ParallelBusSlave_ver_0_0"
-          },
           "IP_AXI_ManagerParall_0": {
             "vlnv": "setcorp:user:IP_AXI_ManagerParallelBusSlave:1.0",
             "xci_name": "design_1_IP_AXI_ManagerParall_0_0"
@@ -2111,6 +2231,10 @@
                 "value": "3"
               }
             }
+          },
+          "ParallelBusSlave_ver_0": {
+            "vlnv": "setcorp:user:ParallelBusSlave_ver_2_0:1.0",
+            "xci_name": "design_1_ParallelBusSlave_ver_0_0"
           }
         },
         "interface_nets": {
@@ -2195,6 +2319,18 @@
             "ports": [
               "pbce_0",
               "OneStageSynchronizer_2/async_signal"
+            ]
+          },
+          "enableaddressdevice_1": {
+            "ports": [
+              "enableaddressdevice",
+              "ParallelBusSlave_ver_0/enableaddressdevice"
+            ]
+          },
+          "enableaddressregister_1": {
+            "ports": [
+              "enableaddressregister",
+              "ParallelBusSlave_ver_0/enableaddressregister"
             ]
           }
         }
@@ -2404,12 +2540,6 @@
           }
         },
         "interface_nets": {
-          "IP_AXI_ManagerSerial_0_TK6": {
-            "interface_ports": [
-              "TK",
-              "TransistorKeys_1/TK"
-            ]
-          },
           "IP_AXI_ManagerSerial_0_TK9": {
             "interface_ports": [
               "TK1",
@@ -2426,6 +2556,12 @@
             "interface_ports": [
               "TK3",
               "TransistorKeys_0/TK"
+            ]
+          },
+          "IP_AXI_ManagerSerial_0_TK6": {
+            "interface_ports": [
+              "TK",
+              "TransistorKeys_1/TK"
             ]
           }
         },
@@ -2517,6 +2653,10 @@
             ]
           }
         }
+      },
+      "IP_AXI_GlobalManager_0": {
+        "vlnv": "setcorp:user:IP_AXI_GlobalManagerProject:1.0",
+        "xci_name": "design_1_IP_AXI_GlobalManager_0_0"
       }
     },
     "interface_nets": {
@@ -2526,34 +2666,28 @@
           "SerialBusSlave/S00_AXI"
         ]
       },
-      "IP_AXI_ManagerSerial_0_TK5": {
-        "interface_ports": [
-          "SerialBusSlave/TK5",
-          "Invertor/TK3"
-        ]
-      },
       "processing_system7_0_DDR": {
         "interface_ports": [
           "DDR",
           "processing_system7_0/DDR"
         ]
       },
+      "IP_AXI_ManagerSerial_0_TK5": {
+        "interface_ports": [
+          "SerialBusSlave/TK5",
+          "Invertor/TK3"
+        ]
+      },
+      "axi_gpio_0_GPIO": {
+        "interface_ports": [
+          "GPIO_0",
+          "axi_gpio_0/GPIO"
+        ]
+      },
       "ps7_0_axi_periph_M05_AXI": {
         "interface_ports": [
           "ps7_0_axi_periph/M05_AXI",
           "axi_gpio_1/S_AXI"
-        ]
-      },
-      "processing_system7_0_M_AXI_GP0": {
-        "interface_ports": [
-          "processing_system7_0/M_AXI_GP0",
-          "ps7_0_axi_periph/S00_AXI"
-        ]
-      },
-      "processing_system7_0_FIXED_IO": {
-        "interface_ports": [
-          "FIXED_IO",
-          "processing_system7_0/FIXED_IO"
         ]
       },
       "ps7_0_axi_periph_M01_AXI": {
@@ -2568,16 +2702,34 @@
           "axi_dma_0/S_AXI_LITE"
         ]
       },
+      "IP_AXI_ManagerSerial_0_TK6": {
+        "interface_ports": [
+          "SerialBusSlave/TK6",
+          "Invertor/TK"
+        ]
+      },
       "axis_data_fifo_0_M_AXIS": {
         "interface_ports": [
           "axis_data_fifo_0/M_AXIS",
           "axi_dma_0/S_AXIS_S2MM"
         ]
       },
-      "ps7_0_axi_periph_M00_AXI": {
+      "IP_AXI_ManagerSerial_0_TKA": {
         "interface_ports": [
-          "ps7_0_axi_periph/M00_AXI",
-          "axi_gpio_0/S_AXI"
+          "SerialBusSlave/TKA",
+          "Invertor/TK2"
+        ]
+      },
+      "processing_system7_0_M_AXI_GP0": {
+        "interface_ports": [
+          "processing_system7_0/M_AXI_GP0",
+          "ps7_0_axi_periph/S00_AXI"
+        ]
+      },
+      "processing_system7_0_FIXED_IO": {
+        "interface_ports": [
+          "FIXED_IO",
+          "processing_system7_0/FIXED_IO"
         ]
       },
       "axi_smc_M00_AXI": {
@@ -2592,10 +2744,10 @@
           "axi_smc/S00_AXI"
         ]
       },
-      "axi_gpio_0_GPIO": {
+      "IP_AXI_ManagerSerial_0_TK9": {
         "interface_ports": [
-          "GPIO_0",
-          "axi_gpio_0/GPIO"
+          "SerialBusSlave/TK9",
+          "Invertor/TK1"
         ]
       },
       "ps7_0_axi_periph_M03_AXI": {
@@ -2604,22 +2756,16 @@
           "ParallelBusSlave/S00_AXI"
         ]
       },
-      "IP_AXI_ManagerSerial_0_TK9": {
+      "ps7_0_axi_periph_M00_AXI": {
         "interface_ports": [
-          "SerialBusSlave/TK9",
-          "Invertor/TK1"
+          "ps7_0_axi_periph/M00_AXI",
+          "axi_gpio_0/S_AXI"
         ]
       },
-      "IP_AXI_ManagerSerial_0_TK6": {
+      "ps7_0_axi_periph_M06_AXI": {
         "interface_ports": [
-          "SerialBusSlave/TK6",
-          "Invertor/TK"
-        ]
-      },
-      "IP_AXI_ManagerSerial_0_TKA": {
-        "interface_ports": [
-          "SerialBusSlave/TKA",
-          "Invertor/TK2"
+          "ps7_0_axi_periph/M06_AXI",
+          "IP_AXI_GlobalManager_0/S00_AXI"
         ]
       }
     },
@@ -2648,7 +2794,9 @@
           "ps7_0_axi_periph/M05_ACLK",
           "SerialBusSlave/s00_axi_aclk",
           "ParallelBusSlave/s00_axi_aclk",
-          "Invertor/clk"
+          "Invertor/clk",
+          "IP_AXI_GlobalManager_0/s00_axi_aclk",
+          "ps7_0_axi_periph/M06_ACLK"
         ]
       },
       "processing_system7_0_FCLK_RESET0_N": {
@@ -2676,7 +2824,9 @@
           "axi_gpio_1/s_axi_aresetn",
           "ps7_0_axi_periph/M05_ARESETN",
           "SerialBusSlave/s00_axi_aresetn",
-          "ParallelBusSlave/s00_axi_aresetn"
+          "ParallelBusSlave/s00_axi_aresetn",
+          "IP_AXI_GlobalManager_0/s00_axi_aresetn",
+          "ps7_0_axi_periph/M06_ARESETN"
         ]
       },
       "Net": {
@@ -2785,6 +2935,30 @@
           "er0in_0",
           "Invertor/er0in_0"
         ]
+      },
+      "IP_AXI_GlobalManager_0_sbenableaddressdevice": {
+        "ports": [
+          "IP_AXI_GlobalManager_0/sbenableaddressdevice",
+          "SerialBusSlave/enableaddressdevice"
+        ]
+      },
+      "IP_AXI_GlobalManager_0_sbenableaddressregister": {
+        "ports": [
+          "IP_AXI_GlobalManager_0/sbenableaddressregister",
+          "SerialBusSlave/enableaddressregister"
+        ]
+      },
+      "IP_AXI_GlobalManager_0_pbenableaddressdevice": {
+        "ports": [
+          "IP_AXI_GlobalManager_0/pbenableaddressdevice",
+          "ParallelBusSlave/enableaddressdevice"
+        ]
+      },
+      "IP_AXI_GlobalManager_0_pbenableaddressregister": {
+        "ports": [
+          "IP_AXI_GlobalManager_0/pbenableaddressregister",
+          "ParallelBusSlave/enableaddressregister"
+        ]
       }
     },
     "addressing": {
@@ -2794,6 +2968,11 @@
             "range": "4G",
             "width": "32",
             "segments": {
+              "SEG_IP_AXI_GlobalManager_0_S00_AXI_reg": {
+                "address_block": "/IP_AXI_GlobalManager_0/S00_AXI/S00_AXI_reg",
+                "offset": "0x43C30000",
+                "range": "64K"
+              },
               "SEG_IP_AXI_LEDS_0_S00_AXI_reg": {
                 "address_block": "/IP_AXI_LEDS_0/S00_AXI/S00_AXI_reg",
                 "offset": "0x43C00000",

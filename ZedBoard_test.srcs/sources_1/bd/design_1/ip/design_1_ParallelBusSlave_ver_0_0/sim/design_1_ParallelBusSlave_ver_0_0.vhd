@@ -47,7 +47,7 @@
 -- DO NOT MODIFY THIS FILE.
 
 -- IP VLNV: setcorp:user:ParallelBusSlave_ver_2_0:1.0
--- IP Revision: 2
+-- IP Revision: 3
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.ALL;
@@ -62,7 +62,9 @@ ENTITY design_1_ParallelBusSlave_ver_0_0 IS
     pback : OUT STD_LOGIC;
     addressregister : OUT STD_LOGIC_VECTOR(7 DOWNTO 0);
     datain : IN STD_LOGIC_VECTOR(15 DOWNTO 0);
-    dataready : OUT STD_LOGIC
+    dataready : OUT STD_LOGIC;
+    enableaddressdevice : IN STD_LOGIC_VECTOR(15 DOWNTO 0);
+    enableaddressregister : IN STD_LOGIC_VECTOR(15 DOWNTO 0)
   );
 END design_1_ParallelBusSlave_ver_0_0;
 
@@ -84,7 +86,9 @@ ARCHITECTURE design_1_ParallelBusSlave_ver_0_0_arch OF design_1_ParallelBusSlave
       pback : OUT STD_LOGIC;
       addressregister : OUT STD_LOGIC_VECTOR(7 DOWNTO 0);
       datain : IN STD_LOGIC_VECTOR(15 DOWNTO 0);
-      dataready : OUT STD_LOGIC
+      dataready : OUT STD_LOGIC;
+      enableaddressdevice : IN STD_LOGIC_VECTOR(15 DOWNTO 0);
+      enableaddressregister : IN STD_LOGIC_VECTOR(15 DOWNTO 0)
     );
   END COMPONENT ParallelBusSlave_ver_2_0;
   ATTRIBUTE IP_DEFINITION_SOURCE : STRING;
@@ -109,6 +113,8 @@ BEGIN
       pback => pback,
       addressregister => addressregister,
       datain => datain,
-      dataready => dataready
+      dataready => dataready,
+      enableaddressdevice => enableaddressdevice,
+      enableaddressregister => enableaddressregister
     );
 END design_1_ParallelBusSlave_ver_0_0_arch;

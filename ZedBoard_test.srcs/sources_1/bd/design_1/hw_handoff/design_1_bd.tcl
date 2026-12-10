@@ -170,6 +170,8 @@ proc create_hier_cell_SerialBusSlave { parentCell nameHier } {
 
   # Create pins
   create_bd_pin -dir I -type clk clk
+  create_bd_pin -dir I -from 15 -to 0 enableaddressdevice
+  create_bd_pin -dir I -from 15 -to 0 enableaddressregister
   create_bd_pin -dir I -type clk s00_axi_aclk
   create_bd_pin -dir I -type rst s00_axi_aresetn
   create_bd_pin -dir I sbclk_0
@@ -212,6 +214,8 @@ proc create_hier_cell_SerialBusSlave { parentCell nameHier } {
   connect_bd_net -net SerialBusSlave_ver_2_0_dataready [get_bd_pins IP_AXI_ManagerSerial_0/dataready] [get_bd_pins SerialBusSlave_ver_2_0/dataready]
   connect_bd_net -net SerialBusSlave_ver_2_0_rw [get_bd_pins IP_AXI_ManagerSerial_0/rw] [get_bd_pins SerialBusSlave_ver_2_0/rw]
   connect_bd_net -net SerialBusSlave_ver_2_0_sbdataout [get_bd_pins sbdataout_0] [get_bd_pins SerialBusSlave_ver_2_0/sbdataout]
+  connect_bd_net -net enableaddressdevice_1 [get_bd_pins enableaddressdevice] [get_bd_pins SerialBusSlave_ver_2_0/enableaddressdevice]
+  connect_bd_net -net enableaddressregister_1 [get_bd_pins enableaddressregister] [get_bd_pins SerialBusSlave_ver_2_0/enableaddressregister]
   connect_bd_net -net processing_system7_0_FCLK_CLK0 [get_bd_pins s00_axi_aclk] [get_bd_pins IP_AXI_ManagerSerial_0/s00_axi_aclk]
   connect_bd_net -net rst_ps7_0_100M_peripheral_aresetn [get_bd_pins s00_axi_aresetn] [get_bd_pins IP_AXI_ManagerSerial_0/s00_axi_aresetn]
   connect_bd_net -net sbclk_0_1 [get_bd_pins sbclk_0] [get_bd_pins OneStageSynchronizer_1/async_signal]
@@ -262,6 +266,8 @@ proc create_hier_cell_ParallelBusSlave { parentCell nameHier } {
 
   # Create pins
   create_bd_pin -dir I -type clk clk
+  create_bd_pin -dir I -from 15 -to 0 enableaddressdevice
+  create_bd_pin -dir I -from 15 -to 0 enableaddressregister
   create_bd_pin -dir O pback_0
   create_bd_pin -dir I pbce_0
   create_bd_pin -dir I pbclk_0
@@ -299,6 +305,8 @@ proc create_hier_cell_ParallelBusSlave { parentCell nameHier } {
   connect_bd_net -net ParallelBusSlave_ver_0_addressregister [get_bd_pins IP_AXI_ManagerParall_0/addressregister] [get_bd_pins ParallelBusSlave_ver_0/addressregister]
   connect_bd_net -net ParallelBusSlave_ver_0_dataready [get_bd_pins IP_AXI_ManagerParall_0/dataready] [get_bd_pins ParallelBusSlave_ver_0/dataready]
   connect_bd_net -net ParallelBusSlave_ver_0_pback [get_bd_pins pback_0] [get_bd_pins ParallelBusSlave_ver_0/pback]
+  connect_bd_net -net enableaddressdevice_1 [get_bd_pins enableaddressdevice] [get_bd_pins ParallelBusSlave_ver_0/enableaddressdevice]
+  connect_bd_net -net enableaddressregister_1 [get_bd_pins enableaddressregister] [get_bd_pins ParallelBusSlave_ver_0/enableaddressregister]
   connect_bd_net -net pbce_0_1 [get_bd_pins pbce_0] [get_bd_pins OneStageSynchronizer_2/async_signal]
   connect_bd_net -net pbclk_0_1 [get_bd_pins pbclk_0] [get_bd_pins OneStageSynchronizer_3/async_signal]
   connect_bd_net -net processing_system7_0_FCLK_CLK0 [get_bd_pins s00_axi_aclk] [get_bd_pins IP_AXI_ManagerParall_0/s00_axi_aclk]
@@ -526,6 +534,9 @@ proc create_root_design { parentCell } {
 
   # Create instance: EventCapturer64bit_0, and set properties
   set EventCapturer64bit_0 [ create_bd_cell -type ip -vlnv setcorp:user:EventCapturer64bit:1.0 EventCapturer64bit_0 ]
+
+  # Create instance: IP_AXI_GlobalManager_0, and set properties
+  set IP_AXI_GlobalManager_0 [ create_bd_cell -type ip -vlnv setcorp:user:IP_AXI_GlobalManagerProject:1.0 IP_AXI_GlobalManager_0 ]
 
   # Create instance: IP_AXI_LEDS_0, and set properties
   set IP_AXI_LEDS_0 [ create_bd_cell -type ip -vlnv ssevendenergy.com:user:IP_AXI_LEDS:1.0 IP_AXI_LEDS_0 ]
@@ -1012,7 +1023,7 @@ proc create_root_design { parentCell } {
   # Create instance: ps7_0_axi_periph, and set properties
   set ps7_0_axi_periph [ create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect:2.1 ps7_0_axi_periph ]
   set_property -dict [ list \
-   CONFIG.NUM_MI {6} \
+   CONFIG.NUM_MI {7} \
  ] $ps7_0_axi_periph
 
   # Create instance: rst_ps7_0_100M, and set properties
@@ -1036,12 +1047,17 @@ proc create_root_design { parentCell } {
   connect_bd_intf_net -intf_net ps7_0_axi_periph_M03_AXI [get_bd_intf_pins ParallelBusSlave/S00_AXI] [get_bd_intf_pins ps7_0_axi_periph/M03_AXI]
   connect_bd_intf_net -intf_net ps7_0_axi_periph_M04_AXI [get_bd_intf_pins axi_dma_0/S_AXI_LITE] [get_bd_intf_pins ps7_0_axi_periph/M04_AXI]
   connect_bd_intf_net -intf_net ps7_0_axi_periph_M05_AXI [get_bd_intf_pins axi_gpio_1/S_AXI] [get_bd_intf_pins ps7_0_axi_periph/M05_AXI]
+  connect_bd_intf_net -intf_net ps7_0_axi_periph_M06_AXI [get_bd_intf_pins IP_AXI_GlobalManager_0/S00_AXI] [get_bd_intf_pins ps7_0_axi_periph/M06_AXI]
 
   # Create port connections
   connect_bd_net -net EventCapturer64bit_0_s_axis_tdata [get_bd_pins EventCapturer64bit_0/s_axis_tdata] [get_bd_pins axis_data_fifo_0/s_axis_tdata]
   connect_bd_net -net EventCapturer64bit_0_s_axis_tkeep [get_bd_pins EventCapturer64bit_0/s_axis_tkeep] [get_bd_pins axis_data_fifo_0/s_axis_tkeep]
   connect_bd_net -net EventCapturer64bit_0_s_axis_tlast [get_bd_pins EventCapturer64bit_0/s_axis_tlast] [get_bd_pins axis_data_fifo_0/s_axis_tlast]
   connect_bd_net -net EventCapturer64bit_0_s_axis_tvalid [get_bd_pins EventCapturer64bit_0/s_axis_tvalid] [get_bd_pins axis_data_fifo_0/s_axis_tvalid]
+  connect_bd_net -net IP_AXI_GlobalManager_0_pbenableaddressdevice [get_bd_pins IP_AXI_GlobalManager_0/pbenableaddressdevice] [get_bd_pins ParallelBusSlave/enableaddressdevice]
+  connect_bd_net -net IP_AXI_GlobalManager_0_pbenableaddressregister [get_bd_pins IP_AXI_GlobalManager_0/pbenableaddressregister] [get_bd_pins ParallelBusSlave/enableaddressregister]
+  connect_bd_net -net IP_AXI_GlobalManager_0_sbenableaddressdevice [get_bd_pins IP_AXI_GlobalManager_0/sbenableaddressdevice] [get_bd_pins SerialBusSlave/enableaddressdevice]
+  connect_bd_net -net IP_AXI_GlobalManager_0_sbenableaddressregister [get_bd_pins IP_AXI_GlobalManager_0/sbenableaddressregister] [get_bd_pins SerialBusSlave/enableaddressregister]
   connect_bd_net -net IP_AXI_LEDS_0_LEDS [get_bd_ports LEDS_0] [get_bd_pins IP_AXI_LEDS_0/LEDS]
   connect_bd_net -net Net [get_bd_pins OneStageSynchronizer_4/clk] [get_bd_pins ParallelBusSlave/clk] [get_bd_pins SerialBusSlave/clk] [get_bd_pins processing_system7_0/FCLK_CLK1]
   connect_bd_net -net Net1 [get_bd_ports pbdata_0] [get_bd_pins ParallelBusSlave/pbdata_0]
@@ -1053,14 +1069,15 @@ proc create_root_design { parentCell } {
   connect_bd_net -net er0in_0_1 [get_bd_ports er0in_0] [get_bd_pins Invertor/er0in_0]
   connect_bd_net -net pbce_0_1 [get_bd_ports pbce_0] [get_bd_pins ParallelBusSlave/pbce_0]
   connect_bd_net -net pbclk_0_1 [get_bd_ports pbclk_0] [get_bd_pins ParallelBusSlave/pbclk_0]
-  connect_bd_net -net processing_system7_0_FCLK_CLK0 [get_bd_pins EventCapturer64bit_0/clk] [get_bd_pins IP_AXI_LEDS_0/s00_axi_aclk] [get_bd_pins Invertor/clk] [get_bd_pins ParallelBusSlave/s00_axi_aclk] [get_bd_pins SerialBusSlave/s00_axi_aclk] [get_bd_pins axi_dma_0/m_axi_s2mm_aclk] [get_bd_pins axi_dma_0/s_axi_lite_aclk] [get_bd_pins axi_gpio_0/s_axi_aclk] [get_bd_pins axi_gpio_1/s_axi_aclk] [get_bd_pins axi_smc/aclk] [get_bd_pins axis_data_fifo_0/s_axis_aclk] [get_bd_pins processing_system7_0/FCLK_CLK0] [get_bd_pins processing_system7_0/M_AXI_GP0_ACLK] [get_bd_pins processing_system7_0/S_AXI_HP0_ACLK] [get_bd_pins ps7_0_axi_periph/ACLK] [get_bd_pins ps7_0_axi_periph/M00_ACLK] [get_bd_pins ps7_0_axi_periph/M01_ACLK] [get_bd_pins ps7_0_axi_periph/M02_ACLK] [get_bd_pins ps7_0_axi_periph/M03_ACLK] [get_bd_pins ps7_0_axi_periph/M04_ACLK] [get_bd_pins ps7_0_axi_periph/M05_ACLK] [get_bd_pins ps7_0_axi_periph/S00_ACLK] [get_bd_pins rst_ps7_0_100M/slowest_sync_clk]
+  connect_bd_net -net processing_system7_0_FCLK_CLK0 [get_bd_pins EventCapturer64bit_0/clk] [get_bd_pins IP_AXI_GlobalManager_0/s00_axi_aclk] [get_bd_pins IP_AXI_LEDS_0/s00_axi_aclk] [get_bd_pins Invertor/clk] [get_bd_pins ParallelBusSlave/s00_axi_aclk] [get_bd_pins SerialBusSlave/s00_axi_aclk] [get_bd_pins axi_dma_0/m_axi_s2mm_aclk] [get_bd_pins axi_dma_0/s_axi_lite_aclk] [get_bd_pins axi_gpio_0/s_axi_aclk] [get_bd_pins axi_gpio_1/s_axi_aclk] [get_bd_pins axi_smc/aclk] [get_bd_pins axis_data_fifo_0/s_axis_aclk] [get_bd_pins processing_system7_0/FCLK_CLK0] [get_bd_pins processing_system7_0/M_AXI_GP0_ACLK] [get_bd_pins processing_system7_0/S_AXI_HP0_ACLK] [get_bd_pins ps7_0_axi_periph/ACLK] [get_bd_pins ps7_0_axi_periph/M00_ACLK] [get_bd_pins ps7_0_axi_periph/M01_ACLK] [get_bd_pins ps7_0_axi_periph/M02_ACLK] [get_bd_pins ps7_0_axi_periph/M03_ACLK] [get_bd_pins ps7_0_axi_periph/M04_ACLK] [get_bd_pins ps7_0_axi_periph/M05_ACLK] [get_bd_pins ps7_0_axi_periph/M06_ACLK] [get_bd_pins ps7_0_axi_periph/S00_ACLK] [get_bd_pins rst_ps7_0_100M/slowest_sync_clk]
   connect_bd_net -net processing_system7_0_FCLK_RESET0_N [get_bd_pins processing_system7_0/FCLK_RESET0_N] [get_bd_pins rst_ps7_0_100M/ext_reset_in]
-  connect_bd_net -net rst_ps7_0_100M_peripheral_aresetn [get_bd_pins EventCapturer64bit_0/resetn] [get_bd_pins IP_AXI_LEDS_0/s00_axi_aresetn] [get_bd_pins ParallelBusSlave/s00_axi_aresetn] [get_bd_pins SerialBusSlave/s00_axi_aresetn] [get_bd_pins axi_dma_0/axi_resetn] [get_bd_pins axi_gpio_0/s_axi_aresetn] [get_bd_pins axi_gpio_1/s_axi_aresetn] [get_bd_pins axi_smc/aresetn] [get_bd_pins axis_data_fifo_0/s_axis_aresetn] [get_bd_pins ps7_0_axi_periph/ARESETN] [get_bd_pins ps7_0_axi_periph/M00_ARESETN] [get_bd_pins ps7_0_axi_periph/M01_ARESETN] [get_bd_pins ps7_0_axi_periph/M02_ARESETN] [get_bd_pins ps7_0_axi_periph/M03_ARESETN] [get_bd_pins ps7_0_axi_periph/M04_ARESETN] [get_bd_pins ps7_0_axi_periph/M05_ARESETN] [get_bd_pins ps7_0_axi_periph/S00_ARESETN] [get_bd_pins rst_ps7_0_100M/peripheral_aresetn]
+  connect_bd_net -net rst_ps7_0_100M_peripheral_aresetn [get_bd_pins EventCapturer64bit_0/resetn] [get_bd_pins IP_AXI_GlobalManager_0/s00_axi_aresetn] [get_bd_pins IP_AXI_LEDS_0/s00_axi_aresetn] [get_bd_pins ParallelBusSlave/s00_axi_aresetn] [get_bd_pins SerialBusSlave/s00_axi_aresetn] [get_bd_pins axi_dma_0/axi_resetn] [get_bd_pins axi_gpio_0/s_axi_aresetn] [get_bd_pins axi_gpio_1/s_axi_aresetn] [get_bd_pins axi_smc/aresetn] [get_bd_pins axis_data_fifo_0/s_axis_aresetn] [get_bd_pins ps7_0_axi_periph/ARESETN] [get_bd_pins ps7_0_axi_periph/M00_ARESETN] [get_bd_pins ps7_0_axi_periph/M01_ARESETN] [get_bd_pins ps7_0_axi_periph/M02_ARESETN] [get_bd_pins ps7_0_axi_periph/M03_ARESETN] [get_bd_pins ps7_0_axi_periph/M04_ARESETN] [get_bd_pins ps7_0_axi_periph/M05_ARESETN] [get_bd_pins ps7_0_axi_periph/M06_ARESETN] [get_bd_pins ps7_0_axi_periph/S00_ARESETN] [get_bd_pins rst_ps7_0_100M/peripheral_aresetn]
   connect_bd_net -net sbclk_0_1 [get_bd_ports sbclk_0] [get_bd_pins SerialBusSlave/sbclk_0]
   connect_bd_net -net sbdatain_0_1 [get_bd_ports sbdatain_0] [get_bd_pins SerialBusSlave/sbdatain_0]
 
   # Create address segments
   create_bd_addr_seg -range 0x40000000 -offset 0x00000000 [get_bd_addr_spaces axi_dma_0/Data_S2MM] [get_bd_addr_segs processing_system7_0/S_AXI_HP0/HP0_DDR_LOWOCM] SEG_processing_system7_0_HP0_DDR_LOWOCM
+  create_bd_addr_seg -range 0x00010000 -offset 0x43C30000 [get_bd_addr_spaces processing_system7_0/Data] [get_bd_addr_segs IP_AXI_GlobalManager_0/S00_AXI/S00_AXI_reg] SEG_IP_AXI_GlobalManager_0_S00_AXI_reg
   create_bd_addr_seg -range 0x00010000 -offset 0x43C00000 [get_bd_addr_spaces processing_system7_0/Data] [get_bd_addr_segs IP_AXI_LEDS_0/S00_AXI/S00_AXI_reg] SEG_IP_AXI_LEDS_0_S00_AXI_reg
   create_bd_addr_seg -range 0x00010000 -offset 0x43C20000 [get_bd_addr_spaces processing_system7_0/Data] [get_bd_addr_segs ParallelBusSlave/IP_AXI_ManagerParall_0/S00_AXI/S00_AXI_reg] SEG_IP_AXI_ManagerParall_0_S00_AXI_reg
   create_bd_addr_seg -range 0x00010000 -offset 0x43C10000 [get_bd_addr_spaces processing_system7_0/Data] [get_bd_addr_segs SerialBusSlave/IP_AXI_ManagerSerial_0/S00_AXI/S00_AXI_reg] SEG_IP_AXI_ManagerSerial_0_S00_AXI_reg

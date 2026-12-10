@@ -113,7 +113,8 @@ entity IP_AXI_ManagerSerialBusSlave_v2_0 is
         readyA : out std_logic;
         resetA : out std_logic;
         
-        tkin : in std_logic_vector(15 downto 0);         
+        tkin : in std_logic_vector(15 downto 0);  
+     
 		-- User ports ends
 		-- Do not modify the ports beyond this line
 

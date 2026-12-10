@@ -2,95 +2,130 @@
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.0.19  2019-03-26 bk=1.5019 VDI=41 GEI=35 GUI=JA:9.0 non-TLS
 #  -string -flagsOSRD
-preplace port DDR -pg 1 -lvl 7 -x 3080 -y 330 -defaultsOSRD
-preplace port FIXED_IO -pg 1 -lvl 7 -x 3080 -y 350 -defaultsOSRD
-preplace port GPIO_0 -pg 1 -lvl 7 -x 3080 -y 1030 -defaultsOSRD
-preplace port LEDS_0 -pg 1 -lvl 7 -x 3080 -y 870 -defaultsOSRD
-preplace port sbclk_0 -pg 1 -lvl 0 -x -40 -y 680 -defaultsOSRD
-preplace port sbdatain_0 -pg 1 -lvl 0 -x -40 -y 660 -defaultsOSRD
-preplace port pback_0 -pg 1 -lvl 7 -x 3080 -y 690 -defaultsOSRD
-preplace port pbclk_0 -pg 1 -lvl 0 -x -40 -y 540 -defaultsOSRD
-preplace port pbce_0 -pg 1 -lvl 0 -x -40 -y 560 -defaultsOSRD
-preplace port sbdataout_0 -pg 1 -lvl 7 -x 3080 -y 780 -defaultsOSRD
-preplace port er0in_0 -pg 1 -lvl 0 -x -40 -y 770 -defaultsOSRD
-preplace portBus pbdata_0 -pg 1 -lvl 7 -x 3080 -y 670 -defaultsOSRD
-preplace portBus datain_0 -pg 1 -lvl 0 -x -40 -y 270 -defaultsOSRD
-preplace inst axi_gpio_0 -pg 1 -lvl 6 -x 2360 -y 1384 -defaultsOSRD
-preplace inst processing_system7_0 -pg 1 -lvl 6 -x 2360 -y 410 -defaultsOSRD
-preplace inst ps7_0_axi_periph -pg 1 -lvl 3 -x 950 -y 1030 -defaultsOSRD
-preplace inst rst_ps7_0_100M -pg 1 -lvl 1 -x 190 -y 430 -defaultsOSRD
-preplace inst IP_AXI_LEDS_0 -pg 1 -lvl 6 -x 2360 -y 1224 -defaultsOSRD
-preplace inst axis_data_fifo_0 -pg 1 -lvl 3 -x 950 -y 380 -defaultsOSRD
-preplace inst axi_dma_0 -pg 1 -lvl 4 -x 1445 -y 400 -defaultsOSRD
-preplace inst axi_smc -pg 1 -lvl 5 -x 1875 -y 400 -defaultsOSRD
-preplace inst EventCapturer64bit_0 -pg 1 -lvl 2 -x 550 -y 120 -defaultsOSRD
-preplace inst OneStageSynchronizer_4 -pg 1 -lvl 1 -x 190 -y 260 -defaultsOSRD
-preplace inst axi_gpio_1 -pg 1 -lvl 4 -x 1445 -y 940 -defaultsOSRD
-preplace inst SerialBusSlave -pg 1 -lvl 4 -x 1445 -y 670 -defaultsOSRD
-preplace inst ParallelBusSlave -pg 1 -lvl 6 -x 2360 -y 682 -defaultsOSRD
-preplace inst Invertor -pg 1 -lvl 5 -x 1875 -y 670 -defaultsOSRD
-preplace inst ParallelBusSlave|ParallelBusSlave_ver_0 -pg 1 -lvl 2 -x 2730 -y 932 -defaultsOSRD
-preplace inst ParallelBusSlave|IP_AXI_ManagerParall_0 -pg 1 -lvl 1 -x 2430 -y 722 -defaultsOSRD
-preplace inst ParallelBusSlave|OneStageSynchronizer_3 -pg 1 -lvl 1 -x 2430 -y 922 -defaultsOSRD
-preplace inst ParallelBusSlave|OneStageSynchronizer_2 -pg 1 -lvl 1 -x 2430 -y 1042 -defaultsOSRD
-preplace netloc processing_system7_0_FCLK_CLK0 1 0 7 0 330 370 260 750 230 1170 510 1680 480 2060 270 3030
-preplace netloc processing_system7_0_FCLK_RESET0_N 1 0 7 -20 190 380J 240 710J 220 NJ 220 NJ 220 NJ 220 3050
-preplace netloc rst_ps7_0_100M_peripheral_aresetn 1 1 5 390 430 700 510 1160 500 1630 500 2050
-preplace netloc Net 1 0 7 -10 530 NJ 530 NJ 530 1120 520 NJ 520 2090 550 3030
-preplace netloc Net1 1 6 1 3030J 670n
-preplace netloc ParallelBusSlave_ver_0_pback 1 6 1 3040J 690n
-preplace netloc SerialBusSlave_ver_2_0_sbdataout 1 4 3 1640J 550 2070J 560 3050J
-preplace netloc IP_AXI_LEDS_0_LEDS 1 6 1 3050J 870n
-preplace netloc sbdatain_0_1 1 0 4 -10J 650 NJ 650 NJ 650 NJ
-preplace netloc sbclk_0_1 1 0 4 0J 670 NJ 670 NJ 670 NJ
-preplace netloc pbce_0_1 1 0 6 0J 540 NJ 540 NJ 540 NJ 540 NJ 540 2040J
-preplace netloc pbclk_0_1 1 0 6 -20J 790 NJ 790 NJ 790 NJ 790 1620J 850 2030J
-preplace netloc datain_0_1 1 0 1 NJ 270
-preplace netloc OneStageSynchronizer_4_sync_signal 1 1 4 360 250 730J 240 1180J 550 1630
-preplace netloc EventCapturer64bit_0_s_axis_tdata 1 2 1 760 80n
-preplace netloc EventCapturer64bit_0_s_axis_tkeep 1 2 1 740 100n
-preplace netloc EventCapturer64bit_0_s_axis_tlast 1 2 1 720 120n
-preplace netloc EventCapturer64bit_0_s_axis_tvalid 1 2 1 700 140n
-preplace netloc axis_data_fifo_0_s_axis_tready 1 2 1 690 160n
-preplace netloc er0in_0_1 1 0 5 NJ 770 NJ 770 NJ 770 1120J 780 1670J
-preplace netloc processing_system7_0_DDR 1 6 1 NJ 330
-preplace netloc ps7_0_axi_periph_M05_AXI 1 3 1 1180 920n
-preplace netloc processing_system7_0_M_AXI_GP0 1 2 5 770 250 NJ 250 NJ 250 NJ 250 3040
-preplace netloc processing_system7_0_FIXED_IO 1 6 1 NJ 350
-preplace netloc axis_data_fifo_0_M_AXIS 1 3 1 N 380
-preplace netloc ps7_0_axi_periph_M01_AXI 1 3 3 1100 1204 NJ 1204 NJ
-preplace netloc ps7_0_axi_periph_M03_AXI 1 3 3 1130J 530 NJ 530 2080
-preplace netloc ps7_0_axi_periph_M04_AXI 1 3 1 1110 360n
-preplace netloc axi_dma_0_M_AXI_S2MM 1 4 1 N 380
-preplace netloc axi_smc_M00_AXI 1 5 1 N 400
-preplace netloc ps7_0_axi_periph_M00_AXI 1 3 3 1150J 860 NJ 860 2020
-preplace netloc axi_gpio_0_GPIO 1 6 1 3060J 1030n
-preplace netloc ps7_0_axi_periph_M02_AXI 1 3 1 1140 610n
-preplace netloc IP_AXI_ManagerSerial_0_TK5 1 4 1 1650 630n
-preplace netloc IP_AXI_ManagerSerial_0_TK6 1 4 1 1620 610n
-preplace netloc IP_AXI_ManagerSerial_0_TK9 1 4 1 1660 630n
-preplace netloc IP_AXI_ManagerSerial_0_TKA 1 4 1 1670 650n
-preplace netloc ParallelBusSlave|OneStageSynchronizer_3_sync_signal 1 1 1 N 922
-preplace netloc ParallelBusSlave|OneStageSynchronizer_2_sync_signal 1 1 1 2590 942n
-preplace netloc ParallelBusSlave|ParallelBusSlave_ver_0_addressregister 1 0 3 2290 612 NJ 612 2880
-preplace netloc ParallelBusSlave|IP_AXI_ManagerParall_0_dataout 1 1 1 2580 722n
-preplace netloc ParallelBusSlave|ParallelBusSlave_ver_0_dataready 1 0 3 2290 832 NJ 832 2870
-preplace netloc ParallelBusSlave|Net 1 0 2 2280 852 2570
-preplace netloc ParallelBusSlave|Net1 1 2 1 N 902
-preplace netloc ParallelBusSlave|ParallelBusSlave_ver_0_pback 1 2 1 N 922
-preplace netloc ParallelBusSlave|processing_system7_0_FCLK_CLK0 1 0 1 N 752
-preplace netloc ParallelBusSlave|rst_ps7_0_100M_peripheral_aresetn 1 0 1 N 772
-preplace netloc ParallelBusSlave|pbclk_0_1 1 0 1 N 932
-preplace netloc ParallelBusSlave|pbce_0_1 1 0 1 N 1052
-preplace netloc ParallelBusSlave|ps7_0_axi_periph_M03_AXI 1 0 1 N 672
-levelinfo -pg 1 -40 190 550 950 1445 1875 2360 3080
-levelinfo -hier ParallelBusSlave * 2430 2730 *
-pagesize -pg 1 -db -bbox -sgen -180 0 3230 2060
-pagesize -hier ParallelBusSlave -db -bbox -sgen 2250 602 2910 1112
+preplace port DDR -pg 1 -lvl 7 -x 3880 -y 550 -defaultsOSRD
+preplace port FIXED_IO -pg 1 -lvl 7 -x 3880 -y 570 -defaultsOSRD
+preplace port GPIO_0 -pg 1 -lvl 7 -x 3880 -y 240 -defaultsOSRD
+preplace port LEDS_0 -pg 1 -lvl 7 -x 3880 -y 80 -defaultsOSRD
+preplace port sbclk_0 -pg 1 -lvl 0 -x 0 -y 920 -defaultsOSRD
+preplace port sbdatain_0 -pg 1 -lvl 0 -x 0 -y 940 -defaultsOSRD
+preplace port pback_0 -pg 1 -lvl 7 -x 3880 -y 1290 -defaultsOSRD
+preplace port pbclk_0 -pg 1 -lvl 0 -x 0 -y 1120 -defaultsOSRD
+preplace port pbce_0 -pg 1 -lvl 0 -x 0 -y 1140 -defaultsOSRD
+preplace port sbdataout_0 -pg 1 -lvl 7 -x 3880 -y 780 -defaultsOSRD
+preplace port er0in_0 -pg 1 -lvl 0 -x 0 -y 460 -defaultsOSRD
+preplace portBus pbdata_0 -pg 1 -lvl 7 -x 3880 -y 1270 -defaultsOSRD
+preplace portBus datain_0 -pg 1 -lvl 0 -x 0 -y 860 -defaultsOSRD
+preplace inst axi_gpio_0 -pg 1 -lvl 6 -x 3120 -y 240 -defaultsOSRD
+preplace inst processing_system7_0 -pg 1 -lvl 6 -x 3120 -y 630 -defaultsOSRD
+preplace inst ps7_0_axi_periph -pg 1 -lvl 3 -x 870 -y 660 -defaultsOSRD
+preplace inst rst_ps7_0_100M -pg 1 -lvl 1 -x 200 -y 360 -defaultsOSRD
+preplace inst IP_AXI_LEDS_0 -pg 1 -lvl 6 -x 3120 -y 80 -defaultsOSRD
+preplace inst axis_data_fifo_0 -pg 1 -lvl 3 -x 870 -y 250 -defaultsOSRD
+preplace inst axi_dma_0 -pg 1 -lvl 4 -x 1450 -y 1240 -defaultsOSRD
+preplace inst axi_smc -pg 1 -lvl 5 -x 2670 -y 860 -defaultsOSRD
+preplace inst EventCapturer64bit_0 -pg 1 -lvl 2 -x 540 -y 240 -defaultsOSRD
+preplace inst OneStageSynchronizer_4 -pg 1 -lvl 1 -x 200 -y 850 -defaultsOSRD
+preplace inst axi_gpio_1 -pg 1 -lvl 4 -x 1450 -y 310 -defaultsOSRD
+preplace inst SerialBusSlave -pg 1 -lvl 4 -x 1450 -y 580 -defaultsOSRD
+preplace inst ParallelBusSlave -pg 1 -lvl 6 -x 3120 -y 980 -defaultsOSRD
+preplace inst Invertor -pg 1 -lvl 5 -x 2670 -y 670 -defaultsOSRD
+preplace inst IP_AXI_GlobalManager_0 -pg 1 -lvl 4 -x 1450 -y 1040 -defaultsOSRD
+preplace inst SerialBusSlave|OneStageSynchronizer_0 -pg 1 -lvl 1 -x 1480 -y 610 -defaultsOSRD
+preplace inst SerialBusSlave|OneStageSynchronizer_1 -pg 1 -lvl 1 -x 1480 -y 760 -defaultsOSRD
+preplace inst SerialBusSlave|SerialBusSlave_ver_2_0 -pg 1 -lvl 2 -x 1820 -y 620 -defaultsOSRD
+preplace inst SerialBusSlave|IP_AXI_ManagerSerial_0 -pg 1 -lvl 3 -x 2170 -y 650 -defaultsOSRD
+preplace inst ParallelBusSlave|IP_AXI_ManagerParall_0 -pg 1 -lvl 1 -x 3170 -y 990 -defaultsOSRD
+preplace inst ParallelBusSlave|OneStageSynchronizer_3 -pg 1 -lvl 1 -x 3170 -y 1180 -defaultsOSRD
+preplace inst ParallelBusSlave|OneStageSynchronizer_2 -pg 1 -lvl 1 -x 3170 -y 1320 -defaultsOSRD
+preplace inst ParallelBusSlave|ParallelBusSlave_ver_0 -pg 1 -lvl 2 -x 3500 -y 1300 -defaultsOSRD
+preplace netloc processing_system7_0_FCLK_CLK0 1 0 7 20 250 400 360 710 400 1090 390 2500 540 2820 770 3850
+preplace netloc processing_system7_0_FCLK_RESET0_N 1 0 7 30 260 370J 390 NJ 390 1020J 210 NJ 210 2810J 160 3860
+preplace netloc rst_ps7_0_100M_peripheral_aresetn 1 1 5 380 400 690 900 1100 400 2480 550 2830
+preplace netloc Net 1 0 7 30 780 NJ 780 680J 910 1130 950 NJ 950 2840 850 3840
+preplace netloc Net1 1 6 1 NJ 1270
+preplace netloc ParallelBusSlave_ver_0_pback 1 6 1 NJ 1290
+preplace netloc SerialBusSlave_ver_2_0_sbdataout 1 4 3 2460J 780 NJ 780 NJ
+preplace netloc IP_AXI_LEDS_0_LEDS 1 6 1 NJ 80
+preplace netloc sbdatain_0_1 1 0 4 NJ 940 NJ 940 NJ 940 1040J
+preplace netloc sbclk_0_1 1 0 4 NJ 920 NJ 920 NJ 920 1110J
+preplace netloc pbce_0_1 1 0 6 NJ 1140 NJ 1140 NJ 1140 NJ 1140 NJ 1140 2810J
+preplace netloc pbclk_0_1 1 0 6 NJ 1120 NJ 1120 NJ 1120 1020J 1130 NJ 1130 2830J
+preplace netloc datain_0_1 1 0 1 NJ 860
+preplace netloc OneStageSynchronizer_4_sync_signal 1 1 4 390 380 NJ 380 1120 230 2530
+preplace netloc EventCapturer64bit_0_s_axis_tdata 1 2 1 N 200
+preplace netloc EventCapturer64bit_0_s_axis_tkeep 1 2 1 N 220
+preplace netloc EventCapturer64bit_0_s_axis_tlast 1 2 1 N 240
+preplace netloc EventCapturer64bit_0_s_axis_tvalid 1 2 1 690 260n
+preplace netloc axis_data_fifo_0_s_axis_tready 1 2 1 710 260n
+preplace netloc er0in_0_1 1 0 5 NJ 460 NJ 460 700J 420 NJ 420 2510J
+preplace netloc IP_AXI_GlobalManager_0_sbenableaddressdevice 1 3 2 1140 920 2510
+preplace netloc IP_AXI_GlobalManager_0_sbenableaddressregister 1 3 2 1150 930 2480
+preplace netloc IP_AXI_GlobalManager_0_pbenableaddressdevice 1 4 2 NJ 1050 2840
+preplace netloc IP_AXI_GlobalManager_0_pbenableaddressregister 1 4 2 NJ 1070 2820
+preplace netloc ps7_0_axi_periph_M02_AXI 1 3 1 1080 490n
+preplace netloc IP_AXI_ManagerSerial_0_TK5 1 4 1 2460 610n
+preplace netloc processing_system7_0_DDR 1 6 1 NJ 550
+preplace netloc ps7_0_axi_periph_M05_AXI 1 3 1 1070 290n
+preplace netloc processing_system7_0_M_AXI_GP0 1 2 5 720 410 NJ 410 NJ 410 NJ 410 3840
+preplace netloc processing_system7_0_FIXED_IO 1 6 1 NJ 570
+preplace netloc ps7_0_axi_periph_M01_AXI 1 3 3 1030 60 NJ 60 NJ
+preplace netloc ps7_0_axi_periph_M04_AXI 1 3 1 1030 680n
+preplace netloc axis_data_fifo_0_M_AXIS 1 3 1 1060 250n
+preplace netloc ps7_0_axi_periph_M00_AXI 1 3 3 1040 220 NJ 220 NJ
+preplace netloc axi_smc_M00_AXI 1 5 1 2810 620n
+preplace netloc axi_dma_0_M_AXI_S2MM 1 4 1 2530 840n
+preplace netloc axi_gpio_0_GPIO 1 6 1 NJ 240
+preplace netloc ps7_0_axi_periph_M03_AXI 1 3 3 1080 940 NJ 940 NJ
+preplace netloc IP_AXI_ManagerSerial_0_TK9 1 4 1 2490 630n
+preplace netloc IP_AXI_ManagerSerial_0_TK6 1 4 1 2470 610n
+preplace netloc IP_AXI_ManagerSerial_0_TKA 1 4 1 2520 650n
+preplace netloc ps7_0_axi_periph_M06_AXI 1 3 1 1050 720n
+preplace netloc SerialBusSlave|OneStageSynchronizer_1_sync_signal 1 1 1 1620 590n
+preplace netloc SerialBusSlave|OneStageSynchronizer_0_sync_signal 1 1 1 N 610
+preplace netloc SerialBusSlave|SerialBusSlave_ver_2_0_addressregister 1 2 1 N 600
+preplace netloc SerialBusSlave|SerialBusSlave_ver_2_0_dataout 1 2 1 N 620
+preplace netloc SerialBusSlave|IP_AXI_ManagerSerial_0_dataout 1 1 3 1640 510 NJ 510 2310
+preplace netloc SerialBusSlave|SerialBusSlave_ver_2_0_rw 1 2 1 N 640
+preplace netloc SerialBusSlave|SerialBusSlave_ver_2_0_dataready 1 2 1 N 660
+preplace netloc SerialBusSlave|Net 1 0 2 1360 680 1610
+preplace netloc SerialBusSlave|SerialBusSlave_ver_2_0_sbdataout 1 2 2 2000J 520 2320J
+preplace netloc SerialBusSlave|sbdatain_0_1 1 0 1 N 620
+preplace netloc SerialBusSlave|sbclk_0_1 1 0 1 1350 670n
+preplace netloc SerialBusSlave|processing_system7_0_FCLK_CLK0 1 0 3 NJ 690 1600J 500 2010J
+preplace netloc SerialBusSlave|rst_ps7_0_100M_peripheral_aresetn 1 0 3 NJ 830 NJ 830 2030
+preplace netloc SerialBusSlave|tkin_1 1 0 3 NJ 850 NJ 850 2020
+preplace netloc SerialBusSlave|enableaddressdevice_1 1 0 2 NJ 870 1630
+preplace netloc SerialBusSlave|enableaddressregister_1 1 0 2 NJ 890 1640
+preplace netloc SerialBusSlave|IP_AXI_ManagerSerial_0_TK9 1 3 1 N 650
+preplace netloc SerialBusSlave|IP_AXI_ManagerSerial_0_TKA 1 3 1 N 670
+preplace netloc SerialBusSlave|ps7_0_axi_periph_M02_AXI 1 0 3 NJ 490 NJ 490 2020
+preplace netloc SerialBusSlave|IP_AXI_ManagerSerial_0_TK5 1 3 1 N 610
+preplace netloc SerialBusSlave|IP_AXI_ManagerSerial_0_TK6 1 3 1 N 630
+preplace netloc ParallelBusSlave|OneStageSynchronizer_3_sync_signal 1 1 1 3310 1180n
+preplace netloc ParallelBusSlave|OneStageSynchronizer_2_sync_signal 1 1 1 3310 1290n
+preplace netloc ParallelBusSlave|ParallelBusSlave_ver_0_addressregister 1 0 3 3020 1100 NJ 1100 3690
+preplace netloc ParallelBusSlave|IP_AXI_ManagerParall_0_dataout 1 1 1 3320 990n
+preplace netloc ParallelBusSlave|ParallelBusSlave_ver_0_dataready 1 0 3 3030 1110 NJ 1110 3680
+preplace netloc ParallelBusSlave|Net 1 0 2 3010 1250 N
+preplace netloc ParallelBusSlave|Net1 1 2 1 N 1270
+preplace netloc ParallelBusSlave|ParallelBusSlave_ver_0_pback 1 2 1 N 1290
+preplace netloc ParallelBusSlave|processing_system7_0_FCLK_CLK0 1 0 1 N 1020
+preplace netloc ParallelBusSlave|rst_ps7_0_100M_peripheral_aresetn 1 0 1 N 1040
+preplace netloc ParallelBusSlave|pbclk_0_1 1 0 1 N 1190
+preplace netloc ParallelBusSlave|pbce_0_1 1 0 1 N 1330
+preplace netloc ParallelBusSlave|enableaddressdevice_1 1 0 2 NJ 1390 3310
+preplace netloc ParallelBusSlave|enableaddressregister_1 1 0 2 NJ 1410 3320
+preplace netloc ParallelBusSlave|ps7_0_axi_periph_M03_AXI 1 0 1 N 940
+levelinfo -pg 1 0 200 540 870 1450 2670 3120 3880
+levelinfo -hier SerialBusSlave * 1480 1820 2170 *
+levelinfo -hier ParallelBusSlave * 3170 3500 *
+pagesize -pg 1 -db -bbox -sgen -140 0 4030 1440
+pagesize -hier SerialBusSlave -db -bbox -sgen 1320 470 2350 900
+pagesize -hier ParallelBusSlave -db -bbox -sgen 2980 880 3720 1420
 "
 }
 {
-   "da_axi4_cnt":"10",
+   "da_axi4_cnt":"11",
    "da_board_cnt":"1",
    "da_clkrst_cnt":"1",
    "da_ps7_cnt":"1"

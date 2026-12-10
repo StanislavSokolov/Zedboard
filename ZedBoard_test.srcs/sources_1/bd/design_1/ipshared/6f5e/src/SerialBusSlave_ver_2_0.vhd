@@ -1,7 +1,6 @@
 library ieee;
 use ieee.std_logic_1164.all;
-use ieee.std_logic_arith.all;
-use ieee.std_logic_unsigned.all;
+use ieee.numeric_std.all;
 
 --! @file SerialBusSlave.vhd
 --! @brief VHDL implementation of a Serial Bus Slave.
@@ -33,7 +32,9 @@ entity SerialBusSlave_ver_2_0 is
         dataout : out std_logic_vector(DATA_BUS_WIDTH - 1 downto 0);                  --! Data output
         datain : in std_logic_vector(DATA_BUS_WIDTH - 1 downto 0);                    --! Data input
         rw : out std_logic;                      --! Read/write signal
-        dataready : out std_logic                --! Data ready signal
+        dataready : out std_logic;                --! Data ready signal
+        enableaddressdevice : in std_logic_vector(15 downto 0);
+        enableaddressregister : in std_logic_vector(15 downto 0)
     );
 end entity;
 
@@ -51,7 +52,7 @@ architecture behavorial of SerialBusSlave_ver_2_0 is
     signal addDevRegBuf : std_logic_vector(ADDRESS_DEVICE_BUS_WIDTH + ADDRESS_REG_BUS_WIDTH - 1 downto 0) := (others => '0');  --! Buffer for combined address and register
     signal dataBuf : std_logic_vector(DATA_BUS_WIDTH - 1 downto 0) := (others => '0');  --! Buffer for data
     
-    type CommunicationStateType is (Waiting, ReceiveAddress, ReceiveData, ReceiveCRC, ReceiveCheck, TransmitData, TransmitCRC, Timeout);  --! State machine states
+    type CommunicationStateType is (Waiting, ReceiveAddress, CheckAddress, ReceiveData, ReceiveCRC, ReceiveCheck, TransmitData, TransmitCRC, Timeout);  --! State machine states
     signal CommunicationState : CommunicationStateType := Waiting;  --! Current state of the communication state machine
     
     signal resetCRC : std_logic := '1';  --! Reset signal for CRC calculation
@@ -124,25 +125,32 @@ begin
                     -- @details Receives the device and register addresses. If the received device address matches the expected address, it proceeds to the next state.
                     if sbclk = '1' and sbclkPrev = '0' then
                         addDevRegBuf(bitCnt) <= sbdatain;
-                        if bitCnt = 0 then                        
---                            if addDevRegBuf(ADDRESS_DEVICE_BUS_WIDTH + ADDRESS_REG_BUS_WIDTH - 1 downto ADDRESS_REG_BUS_WIDTH) /= addressdevice then
---                                CommunicationState <= Timeout;
---                            else
-                                addressregister(ADDRESS_DEVICE_BUS_WIDTH + ADDRESS_REG_BUS_WIDTH - 1 downto 1) <= addDevRegBuf(ADDRESS_DEVICE_BUS_WIDTH + ADDRESS_REG_BUS_WIDTH - 1 downto 1);
-                                addressregister(0) <= sbdatain;
-                                bitCnt := DATA_BUS_WIDTH - 1;
-                                if direction = '0' then
-                                    dataready <= '1';
-                                    CommunicationState <= TransmitData;
-                                else
-                                    CommunicationState <= ReceiveData;
-                                end if;
---                            end if;
+                        if bitCnt = 0 then  
+                            CommunicationState <= CheckAddress;
                         else
                             bitCnt := bitCnt - 1;
                         end if;
                     end if;
                     
+                when CheckAddress =>                
+                    if enableaddressdevice(to_integer(unsigned(addDevRegBuf(ADDRESS_DEVICE_BUS_WIDTH + ADDRESS_REG_BUS_WIDTH - 1 downto ADDRESS_REG_BUS_WIDTH)))) = '1' then
+                        if enableaddressregister(to_integer(unsigned(addDevRegBuf(ADDRESS_REG_BUS_WIDTH - 1 downto 0)))) = '1' then 
+                            addressregister(ADDRESS_DEVICE_BUS_WIDTH + ADDRESS_REG_BUS_WIDTH - 1 downto 1) <= addDevRegBuf(ADDRESS_DEVICE_BUS_WIDTH + ADDRESS_REG_BUS_WIDTH - 1 downto 1);
+                            addressregister(0) <= sbdatain;
+                            bitCnt := DATA_BUS_WIDTH - 1;
+                            if direction = '0' then
+                                dataready <= '1';
+                                CommunicationState <= TransmitData;
+                            else
+                                CommunicationState <= ReceiveData;
+                            end if;
+                        else
+                            CommunicationState <= Timeout;
+                        end if;    
+                    else
+                        CommunicationState <= Timeout;
+                    end if;
+                                        
                 when TransmitData =>
                     -- @brief TransmitData state.
                     -- @details Transmits data to the master device. It also calculates the CRC for the transmitted data.

@@ -47,7 +47,7 @@
 -- DO NOT MODIFY THIS FILE.
 
 -- IP VLNV: setcorp:user:SerialBusSlave_ver_2_0:1.0
--- IP Revision: 3
+-- IP Revision: 4
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.ALL;
@@ -63,7 +63,9 @@ ENTITY design_1_SerialBusSlave_ver_2_0_0 IS
     dataout : OUT STD_LOGIC_VECTOR(15 DOWNTO 0);
     datain : IN STD_LOGIC_VECTOR(15 DOWNTO 0);
     rw : OUT STD_LOGIC;
-    dataready : OUT STD_LOGIC
+    dataready : OUT STD_LOGIC;
+    enableaddressdevice : IN STD_LOGIC_VECTOR(15 DOWNTO 0);
+    enableaddressregister : IN STD_LOGIC_VECTOR(15 DOWNTO 0)
   );
 END design_1_SerialBusSlave_ver_2_0_0;
 
@@ -87,7 +89,9 @@ ARCHITECTURE design_1_SerialBusSlave_ver_2_0_0_arch OF design_1_SerialBusSlave_v
       dataout : OUT STD_LOGIC_VECTOR(15 DOWNTO 0);
       datain : IN STD_LOGIC_VECTOR(15 DOWNTO 0);
       rw : OUT STD_LOGIC;
-      dataready : OUT STD_LOGIC
+      dataready : OUT STD_LOGIC;
+      enableaddressdevice : IN STD_LOGIC_VECTOR(15 DOWNTO 0);
+      enableaddressregister : IN STD_LOGIC_VECTOR(15 DOWNTO 0)
     );
   END COMPONENT SerialBusSlave_ver_2_0;
   ATTRIBUTE IP_DEFINITION_SOURCE : STRING;
@@ -114,6 +118,8 @@ BEGIN
       dataout => dataout,
       datain => datain,
       rw => rw,
-      dataready => dataready
+      dataready => dataready,
+      enableaddressdevice => enableaddressdevice,
+      enableaddressregister => enableaddressregister
     );
 END design_1_SerialBusSlave_ver_2_0_0_arch;
